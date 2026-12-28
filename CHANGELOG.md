@@ -15,7 +15,7 @@ All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in t
 - Requires macOS 15 and Swift 6.
 
 ### Fixed
-- The Dock's Apps tile opens the macOS 27 Apps launcher again: it opens only through LaunchServices, so the Dock falls back to it when `openApplication` returns neither an app nor an error.
+- The Dock's Apps tile opens the macOS 27 Apps launcher again: it opens only through LaunchServices, so the Dock falls back to it when `openApplication` returns no app.
 
 ## [0.1.0] - 2026-12-23
 

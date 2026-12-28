@@ -432,8 +432,11 @@ enum TileActions {
             let launching = !tile.isRunning
             if launching { LaunchBouncer.shared.begin(tile.appID) }
             NSWorkspace.shared.openApplication(at: url, configuration: .init()) { app, error in
-                // macOS 27's Apps launcher opens through LaunchServices only: openApplication hands back neither an app nor an error.
-                if app == nil, error == nil { DispatchQueue.main.async { NSWorkspace.shared.open(url) } }
+                // macOS 27's Apps launcher opens through LaunchServices only: openApplication hands back no app for it.
+                if app == nil {
+                    NSLog("Stilldesk Dock: openApplication gave no app for %@ (%@), opening it as a file", url.path, String(describing: error))
+                    DispatchQueue.main.async { NSWorkspace.shared.open(url) }
+                }
                 guard launching, app?.isFinishedLaunching ?? true else { return }
                 DispatchQueue.main.async { LaunchBouncer.shared.end(tile.appID) }
             }
