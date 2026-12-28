@@ -14,6 +14,9 @@ All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in t
 - Renamed from BareDesk to Stilldesk: the app, the `stilldesk` command and the `STILLDESK_*` environment variables. The bundle identifier and saved settings stay the same.
 - Requires macOS 15 and Swift 6.
 
+### Fixed
+- The Dock's Apps tile opens the macOS 27 Apps launcher again: it opens only through LaunchServices, so the Dock falls back to it when `openApplication` returns neither an app nor an error.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
