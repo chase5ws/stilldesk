@@ -125,9 +125,7 @@ Only decisions with a recorded reason are listed. Every decision adds a node her
 
 ```mermaid
 flowchart TD
-    G(["Goal: a clean desktop on every display, easy to undo"]) --> D1{{"2026-12-23 App or CLI?"}}
-    D1 -->|"chosen"| A1["One executable for both, one state suite"]
-    A1 --> D2{{"2026-12-23 How to hide the Dock?"}}
+    G(["Goal: a clean desktop on every display, easy to undo"]) --> D2{{"2026-12-23 How to hide the Dock?"}}
     D2 -->|"chosen"| A2["autohide with a 100000 s delay"]
     D2 -.->|"dropped"| X2["Turning the Dock off: no supported way"]
     A2 --> D3{{"2026-12-23 How do tests stay safe?"}}
@@ -141,7 +139,6 @@ flowchart TD
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-23 | One executable for menu bar app and CLI (`c1d4538`) | Menu and scripts share one code path and one state suite |
 | 2026-12-23 | Hide the Dock with `autohide` and a 100000-second delay | macOS has no supported way to turn the Dock off; this is fully reversible |
 | 2026-12-23 | Environment overrides for every preference domain | Tests must never change real settings (`AGENTS.md`) |
 | 2026-12-24 | Ship Stilldesk Dock as a child process (`94fa826`) | macOS counts a child's permissions as the parent's, so one Accessibility grant covers the app |
