@@ -15,6 +15,7 @@ All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in t
 - Requires macOS 15 and Swift 6.
 
 ### Fixed
+- Dock settings open from outside the Dock: post the distributed notification `io.github.chase5ws.stilldesk.dock.settings`. The window now shows even when macOS declines to bring the Dock forward.
 - The Dock's Apps tile opens the macOS 27 Apps launcher again: it opens only through LaunchServices, so the Dock falls back to it when `openApplication` returns no app.
 
 ## [0.1.0] - 2026-12-23

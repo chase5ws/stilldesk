@@ -3,9 +3,12 @@ import AppKit
 /// The Dock runs as a child of Stilldesk (or of another app that embeds it), so macOS counts its permissions as that
 /// app's: one grant covers both. It must leave cleanly whenever that app does, or the macOS Dock would stay hidden.
 enum HostLink {
+    /// Posted by the app that runs the Dock (or anyone) to open the Dock's settings without reaching its context menu.
+    static let settingsNote = Notification.Name("io.github.chase5ws.stilldesk.dock.settings")
     private static var sources: [DispatchSourceProtocol] = []
 
     static func start() {
+        DistributedNotificationCenter.default().addObserver(forName: settingsNote, object: nil, queue: .main) { _ in SettingsWindow.show() }
         signal(SIGTERM, SIG_IGN)
         let term = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
         term.setEventHandler { NSApp.terminate(nil) }

@@ -79,6 +79,8 @@ enum SettingsWindow {
         }
         NSApp.activate()
         window?.makeKeyAndOrderFront(nil)
+        // Activation is a request macOS may turn down while another app is in front; the window still has to show.
+        window?.orderFrontRegardless()
     }
 }
 
