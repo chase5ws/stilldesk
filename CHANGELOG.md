@@ -12,6 +12,7 @@ All notable changes to Stilldesk (BareDesk until 2026-12-25) are documented in t
 
 ### Changed
 - Renamed from BareDesk to Stilldesk: the app, the `stilldesk` command and the `STILLDESK_*` environment variables. The bundle identifier and saved settings stay the same.
+- The app icon now matches the Stilldesk logo.
 - Requires macOS 15 and Swift 6.
 
 ### Fixed
